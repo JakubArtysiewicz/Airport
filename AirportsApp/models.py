@@ -11,14 +11,14 @@ class Continents(models.TextChoices):
 
 class Country(models.Model):
     countryName = models.CharField(max_length=100)
-    countryCode = models.CharField(max_length=100)
+    countryCode = models.CharField(max_length=3)
     continentName = models.CharField(choices=Continents.choices,max_length=100)
     def __str__(self):
         return self.countryName
 
 class City(models.Model):
     cityName = models.CharField(max_length=100)
-    cityCode = models.IntegerField()
+    cityCode = models.CharField(max_length=3)
     cityState = models.TextField(max_length=100)
     country = models.ForeignKey(Country,null=True, blank=True, default=None, on_delete=models.CASCADE)
     def __str__(self):
@@ -28,4 +28,4 @@ class Airport(models.Model):
     airportName = models.CharField(max_length=100)
     airportCity = models.ForeignKey(City, on_delete=models.CASCADE)
     def __str__(self):
-        return self.airportName + " " + self.airportCity
+        return self.airportName + " " + self.airportCity.cityName

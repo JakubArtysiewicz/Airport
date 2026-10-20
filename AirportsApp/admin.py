@@ -4,7 +4,7 @@ from .models import Country, City, Airport
 
 @admin.register(Country)
 class CountryAdmin(ModelAdmin):
-    pass
+    search_fields = ["countryName", "countryCode, ContinentName"]
 
 @admin.register(City)
 class CityAdmin(ModelAdmin):

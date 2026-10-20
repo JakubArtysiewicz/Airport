@@ -1,0 +1,63 @@
+
+{% extends "admin/base.html" %}
+{% load i18n %}
+
+{% block title %}
+    Dashboard | {{ site_title|default:_("Django site admin") }}
+{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="p-6">
+    <h1 class="text-2xl font-semibold mb-6">
+        Airport Dashboard
+    </h1>
+
+    <h2>
+        Obsługiwana ilość portów: {{ airports_count }}
+    </h2>
+    <h2>
+        Obsługiwana ilość krajów: {{countries_count}}
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <div class="bg-base-100 rounded-default border border-base-200 p-6">
+            <h2 class="text-lg font-medium">Lotniska</h2>
+            <p class="text-sm text-base-500 mt-2">
+                Zarządzaj lotniskami w systemie.
+            </p>
+            <a href="/admin/AirportsApp/airport/"
+               class="text-primary-600 mt-4 inline-block">
+                Otwórz lotniska →
+            </a>
+        </div>
+
+        <div class="bg-base-100 rounded-default border border-base-200 p-6">
+            <h2 class="text-lg font-medium">Linie lotnicze</h2>
+            <p class="text-sm text-base-500 mt-2">
+                Zarządzaj liniami lotniczymi.
+            </p>
+            <a href="/admin/AirlineApp/airline/"
+               class="text-primary-600 mt-4 inline-block">
+                Otwórz linie →
+            </a>
+        </div>
+
+        <div class="bg-base-100 rounded-default border border-base-200 p-6">
+            <h2 class="text-lg font-medium">Loty</h2>
+            <p class="text-sm text-base-500 mt-2">
+                Zarządzaj lotami.
+            </p>
+            <a href="/admin/FlightApp/flight/"
+               class="text-primary-600 mt-4 inline-block">
+                Otwórz loty →
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
