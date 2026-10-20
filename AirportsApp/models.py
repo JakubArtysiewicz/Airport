@@ -13,12 +13,17 @@ class Country(models.Model):
     countryName = models.CharField(max_length=100)
     countryCode = models.CharField(max_length=100)
     continentName = models.CharField(choices=Continents.choices,max_length=100)
+    def __str__(self):
+        return self.countryName
 
 class City(models.Model):
     cityName = models.CharField(max_length=100)
     cityCode = models.IntegerField()
     cityState = models.TextField(max_length=100)
-
+    def __str__(self):
+        return self.cityName + " " + self.cityCode
 class Airport(models.Model):
     airportName = models.CharField(max_length=100)
     airportCity = models.CharField(max_length=100)
+    def __str__(self):
+        return self.airportName + " " + self.airportCity
