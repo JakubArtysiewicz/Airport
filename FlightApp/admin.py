@@ -1,3 +1,7 @@
 from django.contrib import admin
+from .models import Flight
+from unfold.admin import ModelAdmin
 
-# Register your models here.
+@admin.register(Flight)
+class FlightAdmin(ModelAdmin):
+    pass

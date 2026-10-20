@@ -31,7 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    "jazzmin",
+    "unfold",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -130,12 +130,12 @@ MAILERS = {
     },
 }
 
-JAZZMIN_SETTINGS = {
-    "site_title": "Lotnictwo Admin",
-    "site_header": "Mój własny panel",
-    "site_brand": "Lotnictwo",
-    "welcome_sign": "Witaj w panelu zarządzania lotnictwem",
-    "copyright": "Lotnictwo",
-
-    "show_ui_builder": True,
+UNFOLD = {
+    "SITE_TITLE": "Airport Management",
+    "SITE_HEADER": "Airport Operations",
+    "SITE_URL": "/",
+    "THEME": "dark",
+    "BORDER_RADIUS": "8px",
+    "SHOW_HISTORY": True,
+    "SHOW_VIEW_ON_SITE": True,
 }
