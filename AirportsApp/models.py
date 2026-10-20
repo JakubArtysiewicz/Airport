@@ -1,0 +1,24 @@
+from django.db import models
+
+class Continents(models.TextChoices):
+    ASIA = "AS", "Asia"
+    AFRICA = "AF", "Africa"
+    EUROPE = "EU", "Europe"
+    NORTHAMERICA = "NA", "North America"
+    SOUTHAMERICA = "SO", "South America"
+    OCEANA = "OA", "Oceana"
+    ANTARCTICA = "AN", "Antarctica"
+
+class Country(models.Model):
+    countryName = models.CharField(max_length=100)
+    countryCode = models.CharField(max_length=100)
+    continentName = models.CharField(choices=Continents.choices,max_length=100)
+
+class City(models.Model):
+    cityName = models.CharField(max_length=100)
+    cityCode = models.IntegerField()
+    cityState = models.TextField(max_length=100)
+
+class Airport(models.Model):
+    airportName = models.CharField(max_length=100)
+    airportCity = models.CharField(max_length=100)
