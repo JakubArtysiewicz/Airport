@@ -18,4 +18,15 @@ class CityAdmin(ModelAdmin):
 
 @admin.register(Airport)
 class AirportAdmin(ModelAdmin):
-    pass
+    search_fields = ["airport_name", "airport_city__city_name", "airport_city__country__country_name","airport_city__country__continent_name"]
+    list_display = ["airport_name", "airport_city","get_country","get_continent"]
+    list_filter = ["airport_name", "airport_city","airport_city__country","airport_city__country__continent_name"]
+    ordering = ["airport_name"]
+
+    @admin.display(description="country")
+    def get_country(self, obj):
+        return obj.airport_city.country.country_name
+
+    @admin.display(description="continent")
+    def get_continent(self, obj):
+        return obj.airport_city.country.continent_name
