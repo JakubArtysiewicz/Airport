@@ -12,10 +12,10 @@ class FlightStatus(models.TextChoices):
 class Flight(models.Model):
     class Meta:
         verbose_name = "Flight"
-    flightName = models.CharField(max_length=100)
-    flightAirline = models.ForeignKey(Airport, on_delete=models.CASCADE)
-    flightStatus = models.CharField(choices=FlightStatus.choices,default=FlightStatus.PLANNED)
-    flightStartDate = models.DateField()
-    flightEndDate = models.DateField()
+    flight_name = models.CharField(max_length=100)
+    flight_airline = models.ForeignKey(Airport, null=True, blank=True, default=None, on_delete=models.CASCADE)
+    flight_status = models.CharField(choices=FlightStatus.choices,default=FlightStatus.PLANNED)
+    flight_start_date = models.DateField()
+    flight_end_date = models.DateField()
     def __str__(self):
-        return self.flightName + " " + self.flightStartDate
+        return self.flight_name + " " + self.flight_start_date
