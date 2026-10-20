@@ -1,5 +1,7 @@
 from django.db import models
 
+from AirportsApp.models import Airport
+
 class FlightStatus(models.TextChoices):
     PLANNED = "PLA", "Planned"
     IN_PROGRESS = "INP", "In progress"
@@ -9,7 +11,7 @@ class FlightStatus(models.TextChoices):
 
 class Flight(models.Model):
     flightName = models.CharField(max_length=100)
-    flightAirline = models.ForeignKey('Airline', on_delete=models.CASCADE)
+    flightAirline = models.ForeignKey(Airport, on_delete=models.CASCADE)
     flightStatus = models.CharField(choices=FlightStatus.choices,default=FlightStatus.PLANNED)
     flightStartDate = models.DateField()
     flightEndDate = models.DateField()
