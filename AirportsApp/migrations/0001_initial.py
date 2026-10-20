@@ -4,37 +4,73 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Airport',
+            name="Airport",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('airportName', models.CharField(max_length=100)),
-                ('airportCity', models.CharField(max_length=100)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("airportName", models.CharField(max_length=100)),
+                ("airportCity", models.CharField(max_length=100)),
             ],
         ),
         migrations.CreateModel(
-            name='City',
+            name="City",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('cityName', models.CharField(max_length=100)),
-                ('cityCode', models.IntegerField()),
-                ('cityState', models.TextField(max_length=100)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("cityName", models.CharField(max_length=100)),
+                ("cityCode", models.IntegerField()),
+                ("cityState", models.TextField(max_length=100)),
             ],
         ),
         migrations.CreateModel(
-            name='Country',
+            name="Country",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('countryName', models.CharField(max_length=100)),
-                ('countryCode', models.CharField(max_length=100)),
-                ('continentName', models.CharField(choices=[('AS', 'Asia'), ('AF', 'Africa'), ('EU', 'Europe'), ('NA', 'North America'), ('SO', 'South America'), ('OA', 'Oceana'), ('AN', 'Antarctica')], max_length=100)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("countryName", models.CharField(max_length=100)),
+                ("countryCode", models.CharField(max_length=100)),
+                (
+                    "continentName",
+                    models.CharField(
+                        choices=[
+                            ("AS", "Asia"),
+                            ("AF", "Africa"),
+                            ("EU", "Europe"),
+                            ("NA", "North America"),
+                            ("SO", "South America"),
+                            ("OA", "Oceana"),
+                            ("AN", "Antarctica"),
+                        ],
+                        max_length=100,
+                    ),
+                ),
             ],
         ),
     ]

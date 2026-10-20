@@ -4,20 +4,19 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('AirportsApp', '0003_city_country'),
+        ("AirportsApp", "0003_city_country"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='city',
-            name='cityCode',
+            model_name="city",
+            name="cityCode",
             field=models.CharField(max_length=3),
         ),
         migrations.AlterField(
-            model_name='country',
-            name='countryCode',
+            model_name="country",
+            name="countryCode",
             field=models.CharField(max_length=3),
         ),
     ]

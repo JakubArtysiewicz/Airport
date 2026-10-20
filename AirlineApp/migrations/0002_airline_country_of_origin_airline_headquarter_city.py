@@ -5,21 +5,32 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('AirlineApp', '0001_initial'),
-        ('AirportsApp', '0003_city_country'),
+        ("AirlineApp", "0001_initial"),
+        ("AirportsApp", "0003_city_country"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='airline',
-            name='country_of_origin',
-            field=models.ForeignKey(blank=True, default=None, null=True, on_delete=django.db.models.deletion.CASCADE, to='AirportsApp.country'),
+            model_name="airline",
+            name="country_of_origin",
+            field=models.ForeignKey(
+                blank=True,
+                default=None,
+                null=True,
+                on_delete=django.db.models.deletion.CASCADE,
+                to="AirportsApp.country",
+            ),
         ),
         migrations.AddField(
-            model_name='airline',
-            name='headquarter_city',
-            field=models.ForeignKey(blank=True, default=None, null=True, on_delete=django.db.models.deletion.CASCADE, to='AirportsApp.city'),
+            model_name="airline",
+            name="headquarter_city",
+            field=models.ForeignKey(
+                blank=True,
+                default=None,
+                null=True,
+                on_delete=django.db.models.deletion.CASCADE,
+                to="AirportsApp.city",
+            ),
         ),
     ]

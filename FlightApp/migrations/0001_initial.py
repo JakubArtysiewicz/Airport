@@ -5,26 +5,51 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
-        ('AirportsApp', '0001_initial'),
+        ("AirportsApp", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Flight',
+            name="Flight",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('flightName', models.CharField(max_length=100)),
-                ('flightStatus', models.CharField(choices=[('PLA', 'Planned'), ('INP', 'In progress'), ('DEL', 'Delayed'), ('CAN', 'Cancelled'), ('COM', 'Completed')], default='PLA')),
-                ('flightStartDate', models.DateField()),
-                ('flightEndDate', models.DateField()),
-                ('flightAirline', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='AirportsApp.airport')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("flightName", models.CharField(max_length=100)),
+                (
+                    "flightStatus",
+                    models.CharField(
+                        choices=[
+                            ("PLA", "Planned"),
+                            ("INP", "In progress"),
+                            ("DEL", "Delayed"),
+                            ("CAN", "Cancelled"),
+                            ("COM", "Completed"),
+                        ],
+                        default="PLA",
+                    ),
+                ),
+                ("flightStartDate", models.DateField()),
+                ("flightEndDate", models.DateField()),
+                (
+                    "flightAirline",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="AirportsApp.airport",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Flight',
+                "verbose_name": "Flight",
             },
         ),
     ]

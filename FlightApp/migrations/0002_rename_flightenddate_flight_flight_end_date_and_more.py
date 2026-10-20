@@ -5,40 +5,45 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('AirportsApp', '0005_alter_airport_options_alter_city_options_and_more'),
-        ('FlightApp', '0001_initial'),
+        ("AirportsApp", "0005_alter_airport_options_alter_city_options_and_more"),
+        ("FlightApp", "0001_initial"),
     ]
 
     operations = [
         migrations.RenameField(
-            model_name='flight',
-            old_name='flightEndDate',
-            new_name='flight_end_date',
+            model_name="flight",
+            old_name="flightEndDate",
+            new_name="flight_end_date",
         ),
         migrations.RenameField(
-            model_name='flight',
-            old_name='flightName',
-            new_name='flight_name',
+            model_name="flight",
+            old_name="flightName",
+            new_name="flight_name",
         ),
         migrations.RenameField(
-            model_name='flight',
-            old_name='flightStartDate',
-            new_name='flight_start_date',
+            model_name="flight",
+            old_name="flightStartDate",
+            new_name="flight_start_date",
         ),
         migrations.RenameField(
-            model_name='flight',
-            old_name='flightStatus',
-            new_name='flight_status',
+            model_name="flight",
+            old_name="flightStatus",
+            new_name="flight_status",
         ),
         migrations.RemoveField(
-            model_name='flight',
-            name='flightAirline',
+            model_name="flight",
+            name="flightAirline",
         ),
         migrations.AddField(
-            model_name='flight',
-            name='flight_airline',
-            field=models.ForeignKey(blank=True, default=None, null=True, on_delete=django.db.models.deletion.CASCADE, to='AirportsApp.airport'),
+            model_name="flight",
+            name="flight_airline",
+            field=models.ForeignKey(
+                blank=True,
+                default=None,
+                null=True,
+                on_delete=django.db.models.deletion.CASCADE,
+                to="AirportsApp.airport",
+            ),
         ),
     ]

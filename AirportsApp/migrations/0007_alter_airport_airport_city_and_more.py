@@ -5,40 +5,71 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('AirportsApp', '0006_alter_city_city_name_alter_country_country_code_and_more'),
+        (
+            "AirportsApp",
+            "0006_alter_city_city_name_alter_country_country_code_and_more",
+        ),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='airport',
-            name='airport_city',
-            field=models.ForeignKey(default=None, on_delete=django.db.models.deletion.CASCADE, to='AirportsApp.city', verbose_name='Airport City'),
+            model_name="airport",
+            name="airport_city",
+            field=models.ForeignKey(
+                default=None,
+                on_delete=django.db.models.deletion.CASCADE,
+                to="AirportsApp.city",
+                verbose_name="Airport City",
+            ),
         ),
         migrations.AlterField(
-            model_name='airport',
-            name='airport_name',
-            field=models.CharField(default=None, max_length=100, verbose_name='Airport Name'),
+            model_name="airport",
+            name="airport_name",
+            field=models.CharField(
+                default=None, max_length=100, verbose_name="Airport Name"
+            ),
         ),
         migrations.AlterField(
-            model_name='city',
-            name='city_code',
-            field=models.CharField(default=None, max_length=3, verbose_name='City code'),
+            model_name="city",
+            name="city_code",
+            field=models.CharField(
+                default=None, max_length=3, verbose_name="City code"
+            ),
         ),
         migrations.AlterField(
-            model_name='city',
-            name='city_state',
-            field=models.TextField(default=None, max_length=100, verbose_name='City state'),
+            model_name="city",
+            name="city_state",
+            field=models.TextField(
+                default=None, max_length=100, verbose_name="City state"
+            ),
         ),
         migrations.AlterField(
-            model_name='city',
-            name='country',
-            field=models.ForeignKey(default=None, on_delete=django.db.models.deletion.CASCADE, to='AirportsApp.country', verbose_name='Country'),
+            model_name="city",
+            name="country",
+            field=models.ForeignKey(
+                default=None,
+                on_delete=django.db.models.deletion.CASCADE,
+                to="AirportsApp.country",
+                verbose_name="Country",
+            ),
         ),
         migrations.AlterField(
-            model_name='country',
-            name='continent_name',
-            field=models.CharField(choices=[('AS', 'Asia'), ('AF', 'Africa'), ('EU', 'Europe'), ('NA', 'North America'), ('SO', 'South America'), ('OA', 'Oceana'), ('AN', 'Antarctica')], default=None, max_length=100, verbose_name='Continent'),
+            model_name="country",
+            name="continent_name",
+            field=models.CharField(
+                choices=[
+                    ("AS", "Asia"),
+                    ("AF", "Africa"),
+                    ("EU", "Europe"),
+                    ("NA", "North America"),
+                    ("SO", "South America"),
+                    ("OA", "Oceana"),
+                    ("AN", "Antarctica"),
+                ],
+                default=None,
+                max_length=100,
+                verbose_name="Continent",
+            ),
         ),
     ]

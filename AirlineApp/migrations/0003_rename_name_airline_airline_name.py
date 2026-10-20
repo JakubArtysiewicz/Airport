@@ -4,15 +4,14 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('AirlineApp', '0002_airline_country_of_origin_airline_headquarter_city'),
+        ("AirlineApp", "0002_airline_country_of_origin_airline_headquarter_city"),
     ]
 
     operations = [
         migrations.RenameField(
-            model_name='airline',
-            old_name='name',
-            new_name='airline_name',
+            model_name="airline",
+            old_name="name",
+            new_name="airline_name",
         ),
     ]

@@ -2,6 +2,7 @@ from django.db import models
 
 from AirportsApp.models import Airport
 
+
 class FlightStatus(models.TextChoices):
     PLANNED = "PLA", "Planned"
     IN_PROGRESS = "INP", "In progress"
@@ -9,13 +10,20 @@ class FlightStatus(models.TextChoices):
     CANCELLED = "CAN", "Cancelled"
     COMPLETED = "COM", "Completed"
 
+
 class Flight(models.Model):
     class Meta:
         verbose_name = "Flight"
+
     flight_name = models.CharField(max_length=100)
-    flight_airline = models.ForeignKey(Airport, null=True, blank=True, default=None, on_delete=models.CASCADE)
-    flight_status = models.CharField(choices=FlightStatus.choices,default=FlightStatus.PLANNED)
+    flight_airline = models.ForeignKey(
+        Airport, null=True, blank=True, default=None, on_delete=models.CASCADE
+    )
+    flight_status = models.CharField(
+        choices=FlightStatus.choices, default=FlightStatus.PLANNED
+    )
     flight_start_date = models.DateField()
     flight_end_date = models.DateField()
+
     def __str__(self):
         return self.flight_name + " " + self.flight_start_date

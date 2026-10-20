@@ -4,25 +4,30 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('AirportsApp', '0005_alter_airport_options_alter_city_options_and_more'),
+        ("AirportsApp", "0005_alter_airport_options_alter_city_options_and_more"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='city',
-            name='city_name',
-            field=models.CharField(default=None, max_length=100, verbose_name='City name'),
+            model_name="city",
+            name="city_name",
+            field=models.CharField(
+                default=None, max_length=100, verbose_name="City name"
+            ),
         ),
         migrations.AlterField(
-            model_name='country',
-            name='country_code',
-            field=models.CharField(default=None, max_length=3, verbose_name='Country Code'),
+            model_name="country",
+            name="country_code",
+            field=models.CharField(
+                default=None, max_length=3, verbose_name="Country Code"
+            ),
         ),
         migrations.AlterField(
-            model_name='country',
-            name='country_name',
-            field=models.CharField(default=None, max_length=100, verbose_name='Country Name'),
+            model_name="country",
+            name="country_name",
+            field=models.CharField(
+                default=None, max_length=100, verbose_name="Country Name"
+            ),
         ),
     ]
