@@ -5,7 +5,7 @@ from django.db import migrations
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("AirLineApp", "0002_airline_country_of_origin_airline_headquarter_city"),
+        ("AirlineApp", "0002_airline_country_of_origin_airline_headquarter_city"),
     ]
 
     operations = [

@@ -43,7 +43,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "AirportsApp",
     "FlightApp",
-    "AirLineApp",
+    "AirlineApp",
 ]
 
 MIDDLEWARE = [

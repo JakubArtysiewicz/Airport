@@ -6,7 +6,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("AirLineApp", "0001_initial"),
+        ("AirlineApp", "0001_initial"),
         ("AirportsApp", "0003_city_country"),
     ]
 
