@@ -1,3 +1,5 @@
 Django
 django-unfold
 ruff
+celery
+redis
