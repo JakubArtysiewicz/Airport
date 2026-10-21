@@ -22,8 +22,8 @@ class Flight(models.Model):
     flight_status = models.CharField(
         choices=FlightStatus.choices, default=FlightStatus.PLANNED
     )
-    flight_start_date = models.DateField()
-    flight_end_date = models.DateField()
+    flight_start_date = models.DateTimeField()
+    flight_end_date = models.DateTimeField()
 
     def __str__(self):
-        return self.flight_name + " " + self.flight_start_date
+        return self.flight_name + " " + str(self.flight_start_date)
