@@ -21,10 +21,20 @@ class Flight(models.Model):
         Airline, null=True, blank=True, default=None, on_delete=models.CASCADE
     )
     flight_start_airport = models.ForeignKey(
-        Airport, null=True, blank=True, default=None, on_delete=models.CASCADE
+        Airport,
+        null=True,
+        blank=True,
+        default=None,
+        on_delete=models.CASCADE,
+        related_name="departing_flights",
     )
     flight_end_airport = models.ForeignKey(
-        Airport, null=True, blank=True, default=None, on_delete=models.CASCADE
+        Airport,
+        null=True,
+        blank=True,
+        default=None,
+        on_delete=models.CASCADE,
+        related_name="arriving_flights",
     )
     flight_status = models.CharField(
         choices=FlightStatus.choices, default=FlightStatus.PLANNED

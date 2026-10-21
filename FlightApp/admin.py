@@ -9,6 +9,8 @@ class Admin(ModelAdmin):
         "flight_name",
         "flight_airline__airline_name",
         "flight_status",
+        "flight_start_airport",
+        "flight_end_airport",
         "flight_start_date",
         "flight_end_date",
     ]
@@ -16,6 +18,8 @@ class Admin(ModelAdmin):
         "flight_name",
         "flight_airline__airline_name",
         "flight_status",
+        "flight_start_airport",
+        "flight_end_airport",
         "flight_start_date",
         "flight_end_date",
     ]
@@ -23,6 +27,8 @@ class Admin(ModelAdmin):
         "flight_name",
         "flight_airline__airline_name",
         "flight_status",
+        "flight_start_airport",
+        "flight_end_airport",
         "flight_start_date",
         "flight_end_date",
     ]
