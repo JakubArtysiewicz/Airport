@@ -4,5 +4,26 @@ from unfold.admin import ModelAdmin
 
 
 @admin.register(Flight)
-class FlightAdmin(ModelAdmin):
-    pass
+class Admin(ModelAdmin):
+    search_fields = [
+        "flight_name",
+        "flight_airline__airline_name",
+        "flight_status",
+        "flight_start_date",
+        "flight_end_date",
+    ]
+    list_display = [
+        "flight_name",
+        "flight_airline__airline_name",
+        "flight_status",
+        "flight_start_date",
+        "flight_end_date",
+    ]
+    list_filter = [
+        "flight_name",
+        "flight_airline__airline_name",
+        "flight_status",
+        "flight_start_date",
+        "flight_end_date",
+    ]
+    ordering = ["flight_name"]

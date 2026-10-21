@@ -2,5 +2,5 @@ from django.apps import AppConfig
 
 
 class AirlineappConfig(AppConfig):
-    name = "AirlineApp"
+    name = "AirLineApp"
     verbose_name = ""
