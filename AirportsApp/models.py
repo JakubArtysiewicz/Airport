@@ -89,3 +89,12 @@ class Airport(models.Model):
 
     def __str__(self):
         return self.airport_name + " " + self.airport_city.city_name
+
+
+class SystemAirport(models.Model):
+    current_airport = models.ForeignKey(
+        Airport, on_delete=models.PROTECT, verbose_name="System airport"
+    )
+
+    def __str__(self):
+        return self.current_airport.airport_name

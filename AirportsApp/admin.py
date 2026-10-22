@@ -1,6 +1,7 @@
 from django.contrib import admin
+from django.shortcuts import redirect
 from unfold.admin import ModelAdmin
-from .models import Country, City, Airport
+from .models import Country, City, Airport, SystemAirport
 
 
 @admin.register(Country)
@@ -43,3 +44,20 @@ class AirportAdmin(ModelAdmin):
     @admin.display(description="continent")
     def get_continent(self, obj):
         return obj.airport_city.country.continent_name
+
+
+@admin.register(SystemAirport)
+class SystemAirportAdmin(ModelAdmin):
+    list_display = ("id", "current_airport")
+
+    def has_module_permission(self, request):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        return redirect("/admin/")
+
+    def has_add_permission(self, request):
+        return True
+
+    def has_change_permission(self, request, obj=None):
+        return True
