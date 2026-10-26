@@ -91,7 +91,7 @@ class FlightApprovalRequest(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
 
-    approved_by = models.DateTimeField(null=True, blank=True)
+    decided_by = models.DateTimeField(null=True, blank=True)
 
     approved_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,

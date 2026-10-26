@@ -5,7 +5,6 @@ from django.db import transaction
 from django.utils import timezone
 
 from .models import FlightApprovalRequest, Flight
-from .tasks import apply_flight_approval
 
 
 @admin.register(Flight)
