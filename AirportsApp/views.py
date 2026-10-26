@@ -1,13 +1,20 @@
-from django.shortcuts import render
-
-from .models import Airport, Country
+from .models import Airport, Country, SystemAirport
 
 
 def dashboard_callback(request, context):
+    system_airport = SystemAirport.objects.filter(pk=1).first()
+
+    airports_count = (
+        Airport.objects.exclude(pk=system_airport.current_airport_id).count()
+        if system_airport
+        else Airport.objects.count()
+    )
+
     context.update(
         {
-            "airports_count": Airport.objects.count(),
+            "airports_count": airports_count,
             "countries_count": Country.objects.count(),
+            "system_airport": system_airport,
         }
     )
 
