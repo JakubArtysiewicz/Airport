@@ -5,18 +5,15 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
+
     dependencies = [
-        ("AirportsApp", "0008_systemairport"),
+        ('AirportsApp', '0008_systemairport'),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name="systemairport",
-            name="current_airport",
-            field=models.ForeignKey(
-                on_delete=django.db.models.deletion.PROTECT,
-                to="AirportsApp.airport",
-                verbose_name="System airport",
-            ),
+            model_name='systemairport',
+            name='current_airport',
+            field=models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='AirportsApp.airport', verbose_name='System airport'),
         ),
     ]

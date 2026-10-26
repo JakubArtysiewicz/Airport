@@ -3,15 +3,9 @@ from django.core.exceptions import ValidationError
 
 from AirlineApp.models import Airline
 from AirportsApp.models import Airport, SystemAirport
-from django.conf import settings
-
 
 def get_system_airport():
-    systemAirport = SystemAirport.objects.filter(pk=1).first()
-    if systemAirport is None:
-        return None
-    return systemAirport.current_airport_id
-
+    return SystemAirport.objects.get(pk=1).current_airport_id
 
 class FlightStatus(models.TextChoices):
     PLANNED = "PLA", "Planned"
@@ -71,34 +65,3 @@ class Flight(models.Model):
             and self.flight_start_airport_id == self.flight_end_airport_id
         ):
             raise ValidationError("You can't start and end in same airport")
-
-
-class FlightApprovalRequest(models.Model):
-    class ApprovalStatus(models.TextChoices):
-        PENDING = "PENDING", "Waiting for approval"
-        APPROVED = "APPROVED", "Approved"
-        REJECTED = "REJECTED", "Rejected"
-
-    flight = models.OneToOneField(
-        Flight, on_delete=models.CASCADE, related_name="flight_approval"
-    )
-
-    status = models.CharField(
-        max_length=10,
-        choices=ApprovalStatus.choices,
-        default=ApprovalStatus.PENDING,
-    )
-
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    approved_by = models.DateTimeField(null=True, blank=True)
-
-    approved_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-    )
-
-    def __str__(self):
-        return f"Zatwierdzenie lotu {self.flight_id}: {self.get_status_display()}"

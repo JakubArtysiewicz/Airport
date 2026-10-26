@@ -7,74 +7,32 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
+
     dependencies = [
-        ("AirportsApp", "0009_alter_systemairport_current_airport"),
-        ("FlightApp", "0004_flight_flight_end_airport_and_more"),
+        ('AirportsApp', '0009_alter_systemairport_current_airport'),
+        ('FlightApp', '0004_flight_flight_end_airport_and_more'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name="flight",
-            name="flight_end_airport",
-            field=models.ForeignKey(
-                on_delete=django.db.models.deletion.PROTECT,
-                related_name="arriving_flights",
-                to="AirportsApp.airport",
-            ),
+            model_name='flight',
+            name='flight_end_airport',
+            field=models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='arriving_flights', to='AirportsApp.airport'),
         ),
         migrations.AlterField(
-            model_name="flight",
-            name="flight_start_airport",
-            field=models.ForeignKey(
-                default=FlightApp.models.get_system_airport,
-                on_delete=django.db.models.deletion.PROTECT,
-                related_name="departing_flights",
-                to="AirportsApp.airport",
-            ),
+            model_name='flight',
+            name='flight_start_airport',
+            field=models.ForeignKey(default=FlightApp.models.get_system_airport, on_delete=django.db.models.deletion.PROTECT, related_name='departing_flights', to='AirportsApp.airport'),
         ),
         migrations.CreateModel(
-            name="FlightApprovalRequest",
+            name='FlightApprovalRequest',
             fields=[
-                (
-                    "id",
-                    models.BigAutoField(
-                        auto_created=True,
-                        primary_key=True,
-                        serialize=False,
-                        verbose_name="ID",
-                    ),
-                ),
-                (
-                    "status",
-                    models.CharField(
-                        choices=[
-                            ("PENDING", "Waiting for approval"),
-                            ("APPROVED", "Approved"),
-                            ("REJECTED", "Rejected"),
-                        ],
-                        default="PENDING",
-                        max_length=10,
-                    ),
-                ),
-                ("created_at", models.DateTimeField(auto_now_add=True)),
-                (
-                    "approved_by",
-                    models.ForeignKey(
-                        blank=True,
-                        null=True,
-                        on_delete=django.db.models.deletion.SET_NULL,
-                        to=settings.AUTH_USER_MODEL,
-                    ),
-                ),
-                (
-                    "flight",
-                    models.OneToOneField(
-                        on_delete=django.db.models.deletion.CASCADE,
-                        related_name="flight_approval",
-                        to="FlightApp.flight",
-                    ),
-                ),
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('status', models.CharField(choices=[('PENDING', 'Waiting for approval'), ('APPROVED', 'Approved'), ('REJECTED', 'Rejected')], default='PENDING', max_length=10)),
+                ('created_at', models.DateTimeField(auto_now_add=True)),
+                ('approved_by', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to=settings.AUTH_USER_MODEL)),
+                ('flight', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='flight_approval', to='FlightApp.flight')),
             ],
         ),
     ]
