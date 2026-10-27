@@ -56,6 +56,15 @@ class FlightApprovalRequestAdmin(admin.ModelAdmin):
     search_fields = ("flight__flight_name",)
     readonly_fields = ("created_at",)
 
+    def has_add_permission(self, request):
+        return False
+    #
+    # def get_queryset(self, request):
+    #     queryset = super().get_queryset(request)
+    #     return queryset.filter(
+    #         status=FlightApprovalRequest.ApprovalStatus.PENDING
+    #     )
+
     @admin.display(description="Akcje")
     def approval_buttons(self, obj):
         return mark_safe(
@@ -85,7 +94,7 @@ class FlightApprovalRequestAdmin(admin.ModelAdmin):
             messages.error(request, "Approval id not found.")
             return redirect("..")
 
-        apply_flight_approval.delay(approval.flight_id)
+        apply_flight_approval.delay(approval.pk, request.user.pk)
 
         messages.success(request, "Approval change send.")
         return redirect(request.META.get("HTTP_REFERER", ".."))
