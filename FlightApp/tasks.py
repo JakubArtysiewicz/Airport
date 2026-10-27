@@ -1,5 +1,7 @@
 from celery import shared_task
+from django.db import transaction
 from django.utils import timezone
+from FlightApp.models import Flight
 
 from FlightApp.models import Flight, FlightApprovalRequest, FlightStatus
 
@@ -31,25 +33,31 @@ def update_flight_status_in_progress():
 
 
 @shared_task
-def apply_flight_approval(approval_id):
-    from django.db import transaction
-
+def apply_flight_approval(approval_flight_id):
     with transaction.atomic():
         approval = (
             FlightApprovalRequest.objects.select_for_update()
             .select_related("flight")
-            .get(pk=approval_id)
+            .get(pk=approval_flight_id)
         )
 
-        if approval.status != FlightApprovalRequest.ApprovalStatus.APPROVED:
-            return "Wniosek nie został zatwierdzony"
+        if approval.status == FlightApprovalRequest.ApprovalStatus.APPROVED:
+            return "Request already approved"
+
+        approval.status = FlightApprovalRequest.ApprovalStatus.APPROVED
+        approval.save(update_fields=["status"])
 
         flight = approval.flight
 
         if flight.flight_status != FlightStatus.PLANNED:
-            return "Lot nie ma już statusu PLANNED"
+            return "Status already changed"
 
         flight.flight_status = FlightStatus.IN_PROGRESS
         flight.save(update_fields=["flight_status"])
 
-    return "Status lotu zmieniony na IN_PROGRESS"
+        FlightApprovalRequest.objects.filter(
+            flight_id=approval_flight_id,
+            status=FlightApprovalRequest.ApprovalStatus.APPROVED,
+        ).delete()
+
+    return f"Flight nr: {approval_flight_id} change status into IN_PROGRESS"

@@ -3,6 +3,11 @@ from django.contrib import admin
 from .models import FlightApprovalRequest, Flight
 from django.template.loader import render_to_string
 from django.utils.safestring import mark_safe
+from django.urls import path
+from django.shortcuts import redirect
+from django.contrib import messages
+
+from .tasks import apply_flight_approval
 
 
 @admin.register(Flight)
@@ -55,6 +60,32 @@ class FlightApprovalRequestAdmin(admin.ModelAdmin):
     def approval_buttons(self, obj):
         return mark_safe(
             render_to_string(
-                "admin/FlightApp/flightapprovalrequest/approval_buttons.html"
+                "admin/FlightApp/flightapprovalrequest/approval_buttons.html",
+                {"obj": obj},
             )
         )
+
+    def get_urls(self):
+        urls = super().get_urls()
+
+        custom_urls = [
+            path(
+                "<int:approval_id>/approve-flight/",
+                self.admin_site.admin_view(self.approve_flight),
+                name="flightapprovalrequest-approve-flight",
+            ),
+        ]
+
+        return custom_urls + urls
+
+    def approve_flight(self, request, approval_id):
+        approval = self.get_object(request, approval_id)
+
+        if approval is None:
+            messages.error(request, "Approval id not found.")
+            return redirect("..")
+
+        apply_flight_approval.delay(approval.flight_id)
+
+        messages.success(request, "Approval change send.")
+        return redirect(request.META.get("HTTP_REFERER", ".."))

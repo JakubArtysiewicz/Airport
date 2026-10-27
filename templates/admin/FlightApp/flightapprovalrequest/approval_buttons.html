@@ -1,10 +1,10 @@
 {% load static %}
 
 <div style="display: flex; gap: 8px; align-items: center;">
-    <button type="button"
-            style="background: #198754; color: white; border: none; padding: 7px 12px; border-radius: 5px; cursor: pointer;">
-        ✓ Zatwierdź
-    </button>
+    <a href="{% url 'admin:flightapprovalrequest-approve-flight' obj.pk %}"
+        class="button">
+        Zatwierdź lot
+    </a>
 
     <button type="button"
             style="background: #dc3545; color: white; border: none; padding: 7px 12px; border-radius: 5px; cursor: pointer;">
