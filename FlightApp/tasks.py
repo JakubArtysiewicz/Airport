@@ -36,24 +36,20 @@ from celery import shared_task
 from django.db import transaction
 from django.contrib.auth import get_user_model
 
+
 @shared_task
 def apply_flight_approval(approval_flight_id, admin_id):
     User = get_user_model()
 
     with transaction.atomic():
         approval = (
-            FlightApprovalRequest.objects
-            .select_for_update()
+            FlightApprovalRequest.objects.select_for_update()
             .select_related("flight")
             .get(pk=approval_flight_id)
         )
 
         admin_user = User.objects.get(pk=admin_id)
-        print("ADMIN ID:", admin_id)
-        print("ADMIN USER:", admin_user)
-        print("APPROVAL ID:", approval.pk)
-        # Jeśli już zatwierdzono, uzupełnij administratora,
-        # jeśli wcześniej nie został zapisany.
+
         if approval.status == FlightApprovalRequest.ApprovalStatus.APPROVED:
             if approval.approved_by_id is None:
                 approval.approved_by = admin_user
@@ -74,3 +70,38 @@ def apply_flight_approval(approval_flight_id, admin_id):
         flight.save(update_fields=["flight_status"])
 
     return f"Flight nr: {approval_flight_id} changed to IN_PROGRESS"
+
+
+@shared_task
+def apply_delay_mark(approval_flight_id, admin_id):
+    User = get_user_model()
+
+    with transaction.atomic():
+        approval = (
+            FlightApprovalRequest.objects.select_for_update()
+            .select_related("flight")
+            .get(pk=approval_flight_id)
+        )
+
+        admin_user = User.objects.get(pk=admin_id)
+
+        if approval.status == FlightApprovalRequest.ApprovalStatus.REJECTED:
+            if approval.approved_by_id is None:
+                approval.approved_by = admin_user
+                approval.save(update_fields=["approved_by"])
+                return f"Request already approved by user {admin_id}"
+            return "Request already approved"
+
+        flight = approval.flight
+
+        if flight.flight_status != FlightStatus.PLANNED:
+            return "Status already changed"
+
+        approval.status = FlightApprovalRequest.ApprovalStatus.REJECTED
+        approval.approved_by = admin_user
+        approval.save(update_fields=["status", "approved_by"])
+
+        flight.flight_status = FlightStatus.DELAYED
+        flight.save(update_fields=["flight_status"])
+
+    return f"Flight nr: {approval_flight_id} changed to DELAYED"

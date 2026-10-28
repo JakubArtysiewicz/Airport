@@ -7,7 +7,7 @@ from django.urls import path
 from django.shortcuts import redirect
 from django.contrib import messages
 
-from .tasks import apply_flight_approval
+from .tasks import apply_flight_approval, apply_delay_mark
 
 
 @admin.register(Flight)
@@ -59,11 +59,16 @@ class FlightApprovalRequestAdmin(admin.ModelAdmin):
     def has_add_permission(self, request):
         return False
 
-    def get_queryset(self, request):
-        queryset = super().get_queryset(request)
-        return queryset.filter(
-            status=FlightApprovalRequest.ApprovalStatus.PENDING
-        )
+    #
+    # def get_queryset(self, request):
+    #     queryset = super().get_queryset(request)
+    #     return queryset.filter(
+    #         status=FlightApprovalRequest.ApprovalStatus.PENDING
+    #     )
+
+    def changelist_view(self, request, extra_context=None):
+        self._request = request
+        return super().changelist_view(request, extra_context)
 
     @admin.display(description="Akcje")
     def approval_buttons(self, obj):
@@ -71,6 +76,7 @@ class FlightApprovalRequestAdmin(admin.ModelAdmin):
             render_to_string(
                 "admin/FlightApp/flightapprovalrequest/approval_buttons.html",
                 {"obj": obj},
+                request=self._request,
             )
         )
 
@@ -83,11 +89,21 @@ class FlightApprovalRequestAdmin(admin.ModelAdmin):
                 self.admin_site.admin_view(self.approve_flight),
                 name="flightapprovalrequest-approve-flight",
             ),
+            path(
+                "<int:approval_id>/mark-as-delayed/",
+                self.admin_site.admin_view(self.mark_flight_as_delayed),
+                name="flightapprovalrequest-mark-as-delayed",
+            ),
         ]
 
         return custom_urls + urls
 
     def approve_flight(self, request, approval_id):
+        print("APPROVE FLIGHT:", request.method, approval_id)
+
+        if request.method != "POST":
+            return redirect("..")
+
         approval = self.get_object(request, approval_id)
 
         if approval is None:
@@ -97,4 +113,19 @@ class FlightApprovalRequestAdmin(admin.ModelAdmin):
         apply_flight_approval.delay(approval.pk, request.user.pk)
 
         messages.success(request, "Approval change send.")
+        return redirect(request.META.get("HTTP_REFERER", ".."))
+
+    def mark_flight_as_delayed(self, request, approval_id):
+        if request.method != "POST":
+            return redirect("..")
+
+        approval = self.get_object(request, approval_id)
+
+        if approval is None:
+            messages.error(request, "Approval id not found.")
+            return redirect("..")
+
+        apply_delay_mark.delay(approval.pk, request.user.pk)
+
+        messages.error(request, "Flight marked as delayed.")
         return redirect(request.META.get("HTTP_REFERER", ".."))

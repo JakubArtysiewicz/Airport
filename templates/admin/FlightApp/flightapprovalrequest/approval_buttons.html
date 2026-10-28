@@ -1,13 +1,50 @@
-{% load static %}
-
 <div style="display: flex; gap: 8px; align-items: center;">
-    <a href="{% url 'admin:flightapprovalrequest-approve-flight' obj.pk %}"
-        class="button">
-        Zatwierdź lot
-    </a>
+    <button type="button"
+            onclick="sendApprovalAction(this, '{% url 'admin:flightapprovalrequest-approve-flight' obj.pk %}')"
+            style="background: #039487; color: white; border: none;
+                   padding: 7px 12px; border-radius: 5px; cursor: pointer;">
+        Approve flight
+    </button>
 
     <button type="button"
-            style="background: #dc3545; color: white; border: none; padding: 7px 12px; border-radius: 5px; cursor: pointer;">
-        ✕ Odrzuć
+            onclick="sendApprovalAction(this, '{% url 'admin:flightapprovalrequest-mark-as-delayed' obj.pk %}')"
+            style="background: #dc3545; color: white; border: none;
+                   padding: 7px 12px; border-radius: 5px; cursor: pointer;">
+        Mark as delayed
     </button>
 </div>
+
+<script>
+function sendApprovalAction(button, url) {
+    const csrfToken = document.cookie
+        .split('; ')
+        .find(row => row.startsWith('csrftoken='))
+        ?.split('=')[1];
+
+    if (!csrfToken) {
+        alert('no CSRF tokens. Reload Admin site.');
+        return;
+    }
+
+    button.disabled = true;
+
+    fetch(url, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': decodeURIComponent(csrfToken),
+            'X-Requested-With': 'XMLHttpRequest'
+        },
+        credentials: 'same-origin'
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        window.location.reload();
+    })
+    .catch(error => {
+        alert(`Action Error: ${error.message}`);
+        button.disabled = false;
+    });
+}
+</script>
