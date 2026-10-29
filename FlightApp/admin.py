@@ -74,7 +74,7 @@ class FlightApprovalRequestAdmin(admin.ModelAdmin):
     def approval_buttons(self, obj):
         return mark_safe(
             render_to_string(
-                "admin/FlightApp/flightapprovalrequest/approval_buttons.html",
+                "Admin/FlightApp/flightapprovalrequest/approval_buttons.html",
                 {"obj": obj},
                 request=self._request,
             )
