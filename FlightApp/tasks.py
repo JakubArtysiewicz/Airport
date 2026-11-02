@@ -1,19 +1,49 @@
 from celery import shared_task
-from django.db import transaction
 from django.utils import timezone
-from FlightApp.models import Flight
-
+from django.db import transaction
+from django.contrib.auth import get_user_model
 from FlightApp.models import Flight, FlightApprovalRequest, FlightStatus
+
+
+@shared_task
+def update_flight_status_completed():
+    now = timezone.now()
+    flights = Flight.objects.filter(
+        flight_status=FlightStatus.IN_PROGRESS,
+        flight_end_date__lte=now,
+        # flight_approval__isnull=True,
+    )
+
+    created = 0
+    for flight in flights:
+        _, was_created = FlightApprovalRequest.objects.get_or_create(
+            flight=flight,
+            approval_type=FlightApprovalRequest.ApprovalType.COMPLETION,
+            defaults={
+                "status": FlightApprovalRequest.ApprovalStatus.PENDING,
+                "approval_type": FlightApprovalRequest.ApprovalType.COMPLETION,
+            },
+        )
+
+        if was_created:
+            created += 1
+
+    print(f"Created flight approval requests completed: {created}")
 
 
 @shared_task
 def update_flight_status_in_progress():
     now = timezone.now()
 
-    flights = Flight.objects.filter(
-        flight_status=FlightStatus.PLANNED,
-        flight_start_date__lte=now,
-        flight_approval__isnull=True,
+    flights = (
+        Flight.objects.filter(
+            flight_status=FlightStatus.PLANNED,
+            flight_start_date__lte=now,
+        )
+        .exclude(
+            flight_approvals__approval_type=FlightApprovalRequest.ApprovalType.START
+        )
+        .distinct()
     )
 
     created = 0
@@ -21,6 +51,7 @@ def update_flight_status_in_progress():
     for flight in flights:
         _, was_created = FlightApprovalRequest.objects.get_or_create(
             flight=flight,
+            approval_type=FlightApprovalRequest.ApprovalType.START,
             defaults={
                 "status": FlightApprovalRequest.ApprovalStatus.PENDING,
             },
@@ -29,12 +60,7 @@ def update_flight_status_in_progress():
         if was_created:
             created += 1
 
-    print(f"Created flight approval requests: {created}")
-
-
-from celery import shared_task
-from django.db import transaction
-from django.contrib.auth import get_user_model
+    print(f"Created flight approval requests in progress: {created}")
 
 
 @shared_task
@@ -59,17 +85,24 @@ def apply_flight_approval(approval_flight_id, admin_id):
 
         flight = approval.flight
 
-        if flight.flight_status != FlightStatus.PLANNED:
-            return "Status already changed"
+        if approval.approval_type == FlightApprovalRequest.ApprovalType.START:
+            if flight.flight_status != FlightStatus.PLANNED:
+                return "Flight cannot be started"
 
+            flight.flight_status = FlightStatus.IN_PROGRESS
+
+        elif approval.approval_type == FlightApprovalRequest.ApprovalType.COMPLETION:
+            if flight.flight_status != FlightStatus.IN_PROGRESS:
+                return "Flight cannot be completed"
+
+            flight.flight_status = FlightStatus.COMPLETED
         approval.status = FlightApprovalRequest.ApprovalStatus.APPROVED
         approval.approved_by = admin_user
         approval.save(update_fields=["status", "approved_by"])
 
-        flight.flight_status = FlightStatus.IN_PROGRESS
         flight.save(update_fields=["flight_status"])
 
-    return f"Flight nr: {approval_flight_id} changed to IN_PROGRESS"
+    return f"Flight nr: {approval_flight_id} changed"
 
 
 @shared_task

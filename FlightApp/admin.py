@@ -47,6 +47,7 @@ class FlightApprovalRequestAdmin(admin.ModelAdmin):
     list_display = (
         "flight",
         "status",
+        "approval_type",
         "created_at",
         "approved_by",
         "approval_buttons",
@@ -59,7 +60,7 @@ class FlightApprovalRequestAdmin(admin.ModelAdmin):
     def has_add_permission(self, request):
         return False
 
-    #
+
     # def get_queryset(self, request):
     #     queryset = super().get_queryset(request)
     #     return queryset.filter(

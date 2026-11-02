@@ -1,3 +1,5 @@
+import uuid
+
 from django.db import models
 from django.core.exceptions import ValidationError
 
@@ -74,12 +76,22 @@ class Flight(models.Model):
 
 
 class FlightApprovalRequest(models.Model):
+    class ApprovalType(models.TextChoices):
+        START = "START", "Start flight"
+        COMPLETION = "COMPLETION", "Complete flight"
+
+    approval_type = models.CharField(
+        max_length=20,
+        choices=ApprovalType.choices,
+        default=ApprovalType.START,
+    )
+
     class ApprovalStatus(models.TextChoices):
         PENDING = "PENDING", "Waiting for approval"
         APPROVED = "APPROVED", "Approved"
         REJECTED = "REJECTED", "Rejected"
 
-    flight = models.OneToOneField(
+    flight = models.ForeignKey(
         Flight, on_delete=models.CASCADE, related_name="flight_approval"
     )
 

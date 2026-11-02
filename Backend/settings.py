@@ -164,12 +164,12 @@ CELERY_RESULT_BACKEND = os.environ.get(
 CELERY_TIMEZONE = "Europe/Warsaw"
 
 CELERY_BEAT_SCHEDULE = {
-    # "update_flight_status_every_minute": {
-    #     "task": "FlightApp.tasks.update_flight_status",
-    #     "schedule": crontab(minute="*"),
-    # },
-    "check-flight-approvals-every-second": {
+    "check-flight-approvals-every-second_in_progress": {
         "task": "FlightApp.tasks.update_flight_status_in_progress",
+        "schedule": crontab(minute="*"),
+    },
+    "check-flight-approvals-every-second_completed": {
+        "task": "FlightApp.tasks.update_flight_status_completed",
         "schedule": crontab(minute="*"),
     },
 }
