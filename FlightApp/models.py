@@ -92,7 +92,7 @@ class FlightApprovalRequest(models.Model):
         REJECTED = "REJECTED", "Rejected"
 
     flight = models.ForeignKey(
-        Flight, on_delete=models.CASCADE, related_name="flight_approval"
+        Flight, on_delete=models.CASCADE, related_name="flight_approvals"
     )
 
     status = models.CharField(
