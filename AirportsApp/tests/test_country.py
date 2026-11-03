@@ -15,7 +15,7 @@ class TestCountry:
         assert country.country_code.startswith("TC")
 
     def test_country_continent(self, country):
-        assert country.continent in Continents.values
+        assert country.continent_name in Continents.values
 
     def test_country_str(self, country):
         assert str(country) == country.country_name
@@ -25,7 +25,7 @@ class TestCountry:
             Country.objects.create(
                 country_name=f"Country{i}",
                 country_code=f"XX{i}",
-                continent=Continents.EUROPE,
+                continent_name=Continents.EUROPE,
             )
             for i in range(3)
         ]
