@@ -2,6 +2,12 @@ name: Build CI Image
 
 on:
   push:
+    branches:
+      - master
+    paths:
+      - Dockerfile.ci
+      - requirements-ci.txt
+      - .github/workflows/build-image.yml
   workflow_dispatch:
 
 permissions:
