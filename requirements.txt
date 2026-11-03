@@ -3,3 +3,6 @@ django-unfold
 ruff
 celery
 redis
+pytest
+pytest-django
+pytest-mock
