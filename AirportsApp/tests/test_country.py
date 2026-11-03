@@ -5,7 +5,6 @@ from AirportsApp.models import Country, Continents
 
 @pytest.mark.django_db
 class TestCountry:
-
     def test_country_exists(self, country):
         assert country.pk is not None
 
@@ -26,7 +25,7 @@ class TestCountry:
             Country.objects.create(
                 country_name=f"Country{i}",
                 country_code=f"XX{i}",
-                continent=Continents.EUROPE
+                continent=Continents.EUROPE,
             )
             for i in range(3)
         ]
