@@ -5,19 +5,20 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('FlightApp', '0008_alter_flightapprovalrequest_flight'),
+        ("FlightApp", "0008_alter_flightapprovalrequest_flight"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='flightapprovalrequest',
-            name='id',
+            model_name="flightapprovalrequest",
+            name="id",
         ),
         migrations.AddField(
-            model_name='flightapprovalrequest',
-            name='primary_key',
-            field=models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, serialize=False),
+            model_name="flightapprovalrequest",
+            name="primary_key",
+            field=models.UUIDField(
+                default=uuid.uuid4, editable=False, primary_key=True, serialize=False
+            ),
         ),
     ]

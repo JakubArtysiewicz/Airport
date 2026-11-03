@@ -11,7 +11,6 @@ def update_flight_status_completed():
     flights = Flight.objects.filter(
         flight_status=FlightStatus.IN_PROGRESS,
         flight_end_date__lte=now,
-        # flight_approval__isnull=True,
     )
 
     created = 0

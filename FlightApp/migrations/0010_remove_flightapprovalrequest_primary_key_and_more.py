@@ -4,19 +4,20 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('FlightApp', '0009_remove_flightapprovalrequest_id_and_more'),
+        ("FlightApp", "0009_remove_flightapprovalrequest_id_and_more"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='flightapprovalrequest',
-            name='primary_key',
+            model_name="flightapprovalrequest",
+            name="primary_key",
         ),
         migrations.AddField(
-            model_name='flightapprovalrequest',
-            name='id',
-            field=models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID'),
+            model_name="flightapprovalrequest",
+            name="id",
+            field=models.BigAutoField(
+                auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+            ),
         ),
     ]

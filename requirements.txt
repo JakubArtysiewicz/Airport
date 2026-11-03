@@ -6,3 +6,4 @@ redis
 pytest
 pytest-django
 pytest-mock
+factory-boy
