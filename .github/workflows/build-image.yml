@@ -1,12 +1,8 @@
-
 name: Build CI Image
 
 on:
   push:
-    branches: [main]
-    paths:
-      - Dockerfile.ci
-      - .github/workflows/build-image.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
