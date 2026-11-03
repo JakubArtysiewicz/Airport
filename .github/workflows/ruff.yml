@@ -26,6 +26,31 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run Ruff Formatter
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/app" \
+            -w /app \
+            ghcr.io/jakubartysiewicz/django-ci:latest \
+            format .
+
+      - name: Commit formatting changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -u
+          if ! git diff --cached --quiet; then
+            git commit -m "style: auto-format Python code with Ruff"
+            git push
+          fi
+      - name: Preview Ruff formatting
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/app" \
+            -w /app \
+            ghcr.io/jakubartysiewicz/django-ci:latest \
+            format --diff .
 
       - name: Run Ruff Formatter
         run: |
