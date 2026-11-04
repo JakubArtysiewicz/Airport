@@ -24,7 +24,7 @@ class Country(models.Model):
         verbose_name="Country Name",
     )
     country_code = models.CharField(
-        max_length=3, null=False, blank=False, default=None, verbose_name="Country Code"
+        max_length=2, null=False, blank=False, default=None, verbose_name="Country Code"
     )
     continent_name = models.CharField(
         choices=Continents.choices,
