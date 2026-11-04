@@ -1,3 +1,5 @@
+from django.shortcuts import render
+
 from .models import Airport, Country, SystemAirport
 
 
@@ -19,3 +21,12 @@ def dashboard_callback(request, context):
     )
 
     return context
+
+
+def country_views(request):
+    countries = Country.objects.all()
+    context = {
+        "countries": countries,
+    }
+
+    return render(request, "AirportsApp/countries/countries.html", context)
