@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.views.decorators.http import require_GET
 
 from .models import Airport, Country, SystemAirport
 
@@ -23,6 +24,7 @@ def dashboard_callback(request, context):
     return context
 
 
+@require_GET
 def country_views(request):
     countries = Country.objects.all()
     context = {
