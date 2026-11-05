@@ -15,6 +15,7 @@ class CountryFactory(factory.django.DjangoModelFactory):
 
     continent_name = factory.LazyFunction(lambda: random.choice(Continents.values))
 
+
 class CityFactory(factory.django.DjangoModelFactory):
     class Meta:
         model = City
