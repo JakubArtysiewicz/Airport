@@ -3,6 +3,23 @@ from django.utils import timezone
 from django.db import transaction
 from django.contrib.auth import get_user_model
 from FlightApp.models import Flight, FlightApprovalRequest, FlightStatus
+from asgiref.sync import async_to_sync
+from channels.layers import get_channel_layer
+
+
+def notify_flight_update_data(flight_id, status):
+    channel_layer = get_channel_layer()
+
+    async_to_sync(channel_layer.group_send)(
+        "flights",
+        {
+            "type": "flight_update",
+            "flight_id": flight_id,
+            "status": status,
+        },
+    )
+
+    print(f"WEBSOCKET EVENT SENT: {flight_id} -> {status}")
 
 
 @shared_task
@@ -101,6 +118,13 @@ def apply_flight_approval(approval_flight_id, admin_id):
 
         flight.save(update_fields=["flight_status"])
 
+        flight_id = flight.pk
+        flight_status = flight.flight_status
+
+        transaction.on_commit(
+            lambda: notify_flight_update_data(flight_id, flight_status)
+        )
+
     return f"Flight nr: {approval_flight_id} changed"
 
 
@@ -135,5 +159,12 @@ def apply_delay_mark(approval_flight_id, admin_id):
 
         flight.flight_status = FlightStatus.DELAYED
         flight.save(update_fields=["flight_status"])
+
+        flight_id = flight.pk
+        flight_status = flight.flight_status
+
+        transaction.on_commit(
+            lambda: notify_flight_update_data(flight_id, flight_status)
+        )
 
     return f"Flight nr: {approval_flight_id} changed to DELAYED"

@@ -2,6 +2,54 @@
 
 {% block title %}Panel lotów | Airport{% endblock %}
 
+{% block extra_js %}
+<script>
+    const socket = new WebSocket(
+    "ws://127.0.0.1:8000/ws/flights/"
+    );
+
+    socket.onopen = () => {
+        console.log("WEBSOCKET CONNECTED");
+    };
+
+    socket.onmessage = (event) => {
+        console.log("MESSAGE:", event.data);
+    };
+
+    socket.onerror = (event) => {
+        console.error("WEBSOCKET ERROR:", event);
+    };
+
+    socket.onclose = (event) => {
+        console.log("WEBSOCKET CLOSED:", event.code);
+    };
+
+    // const socket = new WebSocket(
+    //     "ws://" + window.location.host + "/ws/flights/"
+    // );
+
+    socket.onopen = () => {
+        console.log("WEBSOCKET CONNECTED");
+    };
+
+    socket.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+
+        console.log("FLIGHT UPDATE:", data);
+
+        if (data.type === "flight_update") {
+            console.log(
+                `Lot ${data.flight_id} zmienił status na ${data.status}`
+            );
+        }
+    };
+
+    socket.onerror = (error) => {
+        console.error("WEBSOCKET ERROR:", error);
+    };
+</script>
+{% endblock %}
+
 {% block navigation %}
     <div class="flex items-center gap-2">
         <a href="{% url 'countries' %}"
@@ -75,8 +123,8 @@
 
                     <tbody class="divide-y divide-slate-100">
                         {% for flight in flights %}
-                            <tr class="transition hover:bg-slate-50">
-                                <td class="whitespace-nowrap px-6 py-5">
+                            <tr id="flight-{{ flight.pk }}" class="transition hover:bg-slate-50">
+                                <td class="flight-status whitespace-nowrap px-6 py-5">
                                     <p class="font-bold text-slate-900">
                                         {{ flight.flight_name }}
                                     </p>

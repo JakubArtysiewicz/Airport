@@ -1,0 +1,36 @@
+Subject: [PATCH] flight websocekt jak powinien byc
+---
+Index: templates/FlightApp/flights/flights.html
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/templates/FlightApp/flights/flights.html b/templates/FlightApp/flights/flights.html
+--- a/templates/FlightApp/flights/flights.html	(revision 68020dcddfbbb2c0b4c6be2ac92d268dbdcb69cb)
++++ b/templates/FlightApp/flights/flights.html	(date 1794329909510)
+@@ -2,6 +2,25 @@
+ 
+ {% block title %}Panel lotów | Airport{% endblock %}
+ 
++<script>
++     const socket = new WebSocket(
++        "ws://" + window.location.host + "/ws/flights/"
++    );
++
++    socket.onmessage = function(event) {
++        const data = JSON.parse(event.data);
++
++        const row = document.getElementById(
++            `flight-${data.flight_id}`
++        );
++
++        if (row) {
++            row.querySelector(".flight-status").textContent = data.status;
++        }
++    };
++</script>
++
++
+ {% block navigation %}
+     <div class="flex items-center gap-2">
+         <a href="{% url 'countries' %}"
