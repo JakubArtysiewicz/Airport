@@ -1,10 +1,10 @@
 from django.shortcuts import render
 from django.views.decorators.http import require_GET
 
-from .models import Airport, Country, SystemAirport
+from .models import Airport, Country, SystemAirport, City
 
 
-def dashboard_callback(request, context):
+def dashboard_callback(context):
     system_airport = SystemAirport.objects.filter(pk=1).first()
 
     airports_count = (
@@ -32,3 +32,12 @@ def country_views(request):
     }
 
     return render(request, "AirportsApp/countries/countries.html", context)
+
+
+@require_GET
+def city_views(request):
+    cities = City.objects.all()
+    context = {
+        "cities": cities,
+    }
+    return render(request, "AirportsApp/cities/cities.html", context)
