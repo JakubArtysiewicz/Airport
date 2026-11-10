@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+
+{% block title %}Flights | {{ city.city_name }}{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+    <div class="mb-8">
+        <h2 class="text-3xl font-bold text-slate-900">
+            Flights from {{ city.city_name }}
+        </h2>
+
+        <p class="text-slate-500 mt-2">
+            All flights departing from {{ city.city_name }}.
+        </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+
+        <div class="p-6 border-b border-slate-200">
+            <h3 class="text-lg font-bold text-slate-800">
+                Flight Directory
+            </h3>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+
+                <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+                    <tr>
+                        <th class="px-6 py-4">Flight</th>
+                        <th class="px-6 py-4">From</th>
+                        <th class="px-6 py-4">To</th>
+                        <th class="px-6 py-4">Departure</th>
+                        <th class="px-6 py-4">Arrival</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-slate-100">
+
+                    {% for flight in flights %}
+
+                    <tr class="hover:bg-slate-50 transition">
+
+                        <td class="px-6 py-4 font-bold text-blue-700">
+                            {{ flight.flight_number }}
+                        </td>
+
+                        <td class="px-6 py-4 text-sm text-slate-700">
+                            {{ flight.departure_city.city_name }}
+                        </td>
+
+                        <td class="px-6 py-4 text-sm text-slate-700">
+                            {{ flight.arrival_city.city_name }}
+                        </td>
+
+                        <td class="px-6 py-4 text-sm text-slate-600">
+                            {{ flight.departure_time|date:"d.m.Y H:i" }}
+                        </td>
+
+                        <td class="px-6 py-4 text-sm text-slate-600">
+                            {{ flight.arrival_time|date:"d.m.Y H:i" }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="px-6 py-12 text-center text-slate-400">
+                            No flights departing from this city.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
