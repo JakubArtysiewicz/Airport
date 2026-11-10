@@ -9,6 +9,12 @@
             Kraje
         </a>
     </div>
+    <div class="flex items-center gap-2">
+        <a href="{% url 'cities' %}"
+           class="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white">
+            Miasta
+        </a>
+    </div>
 
 {% endblock %}
 
@@ -60,6 +66,8 @@
                         <tr>
                             <th class="px-6 py-4 font-semibold">Lot</th>
                             <th class="px-6 py-4 font-semibold">Status</th>
+                            <th class="px-6 py-4 font-semibold">Lotnisko Przylot</th>
+                            <th class="px-6 py-4 font-semibold">Lotnisko Odlot</th>
                             <th class="px-6 py-4 font-semibold">Odlot</th>
                             <th class="px-6 py-4 font-semibold">Przylot</th>
                         </tr>
@@ -108,6 +116,26 @@
                                             {{ flight.get_flight_status_display }}
                                         </span>
                                     {% endif %}
+                                </td>
+
+                                <td class="whitespace-nowrap px-6 py-5">
+                                    <p class="font-bold text-slate-900">
+                                        {{ flight.flight_start_airport.airport_name}}
+                                    </p>
+                                    <p class="mt-1 text-xs text-slate-400">
+                                        {{ flight.flight_start_airport.airport_city.city_code}}
+                                        {{ flight.flight_start_airport.airport_city.country.country_code|upper }}
+                                    </p>
+                                </td>
+
+                                <td class="whitespace-nowrap px-6 py-5">
+                                    <p class="font-bold text-slate-900">
+                                        {{ flight.flight_end_airport.airport_name}}
+                                    </p>
+                                    <p class="mt-1 text-xs text-slate-400">
+                                        {{ flight.flight_end_airport.airport_city.city_code}}
+                                        {{ flight.flight_end_airport.airport_city.country.country_code|upper }}
+                                    </p>
                                 </td>
 
                                 <td class="whitespace-nowrap px-6 py-5 text-slate-600">

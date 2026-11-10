@@ -1,6 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.views.decorators.http import require_GET
 
+from FlightApp.models import Flight
 from .models import Airport, Country, SystemAirport, City
 
 
@@ -41,3 +42,18 @@ def city_views(request):
         "cities": cities,
     }
     return render(request, "AirportsApp/cities/cities.html", context)
+
+
+@require_GET
+def city_flights(request, city_id):
+    city = get_object_or_404(City, id=city_id)
+
+    flights = Flight.objects.filter(
+        flight_start_airport__airport_city=city
+    ).select_related("flight_start_airport", "flight_start_airport__airport_city")
+
+    return render(
+        request,
+        "AirportsApp/cities/city_flights.html",
+        {"city": city, "flights": flights},
+    )
