@@ -5,7 +5,7 @@ from FlightApp.models import Flight
 from .models import Airport, Country, SystemAirport, City
 
 
-def dashboard_callback(request ,context):
+def dashboard_callback(request, context):
     system_airport = SystemAirport.objects.filter(pk=1).first()
 
     airports_count = (
